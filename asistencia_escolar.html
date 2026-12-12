@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Control de Asistencia Escolar</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --present: #15803d;
+      --present-bg: #dcfce7;
+      --absent: #b91c1c;
+      --absent-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.4;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    /* Encabezado limpio */
+    .header-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .header-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      min-height: 46px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    }
+
+    /* Barra de grupos y acciones */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-selector-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-selector-wrap select {
+      width: auto;
+      min-width: 210px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* Botones optimizados para S-Pen y toque en tablet */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+    }
+
+    .btn-present-all {
+      background: var(--present);
+      color: #fff;
+      font-size: 1rem;
+      padding: 12px 18px;
+    }
+
+    .btn-present-all:hover {
+      background: #166534;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-danger-soft {
+      background: #fee2e2;
+      color: var(--absent);
+      border: 1px solid #fecaca;
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Controles de Fecha y Trimestre */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .date-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .date-controls input[type="date"] {
+      width: auto;
+      font-weight: 700;
+    }
+
+    .trimester-tabs {
+      display: flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .trim-tab {
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .trim-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    /* Tabla de Pase de Lista */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    th.center, td.center {
+      text-align: center;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tr:hover {
+      background: #f1f5f9;
+    }
+
+    .num-col {
+      width: 52px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .student-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Botones A y F grandes para S-Pen */
+    .af-group {
+      display: inline-flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-af {
+      width: 56px;
+      height: 48px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      transition: all 0.12s;
+    }
+
+    .btn-af.a-btn.selected {
+      background: var(--present);
+      border-color: var(--present);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(21, 128, 61, 0.3);
+    }
+
+    .btn-af.f-btn.selected {
+      background: var(--absent);
+      border-color: var(--absent);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.3);
+    }
+
+    .faltas-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .faltas-badge.has-absences {
+      background: var(--absent-bg);
+      color: var(--absent);
+      border-color: #fca5a5;
+    }
+
+    .row-del-btn {
+      background: transparent;
+      color: #94a3b8;
+      min-height: 40px;
+      width: 40px;
+      padding: 0;
+      font-size: 1.1rem;
+    }
+
+    .row-del-btn:hover {
+      color: var(--absent);
+      background: #fee2e2;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .helper-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 1100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Vista exclusiva de Impresión / PDF Trimestral */
+    #printSection {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #printSection {
+        display: block !important;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-school {
+        font-size: 16pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #000;
+        margin-bottom: 6px;
+      }
+
+      .print-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11pt;
+        font-weight: 600;
+        color: #000;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #334155 !important;
+        padding: 6px 10px !important;
+        font-size: 10.5pt !important;
+        color: #000 !important;
+      }
+
+      .print-table th {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-footer {
+        margin-top: 40px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10pt;
+      }
+
+      .print-sig {
+        width: 220px;
+        border-top: 1px solid #000;
+        text-align: center;
+        padding-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container no-print">
+  <!-- Barra Superior y Selección de Grupo -->
+  <div class="panel">
+    <div class="top-bar">
+      <div class="app-title">📋 Control de Asistencia</div>
+      <div class="group-selector-wrap">
+        <select id="grupoSelect" onchange="cambiarGrupo()"></select>
+        <button type="button" class="btn-outline" onclick="abrirModalNuevoGrupo()">+ Nuevo Grupo</button>
+        <button type="button" class="btn-primary" onclick="abrirModalAlumnos()">👥 Agregar / Importar Excel</button>
+      </div>
+    </div>
+
+    <!-- Encabezado solicitado: Solo Nombre de Escuela, Grado, Grupo y Materia -->
+    <div class="header-grid">
+      <div class="field">
+        <label for="escuelaNombre">Nombre de la Escuela</label>
+        <input type="text" id="escuelaNombre" placeholder="Ej. Escuela Secundaria Técnica No. 45" oninput="guardarDatosGrupo()" />
+      </div>
+      <div class="field">
+        <label for="gradoInput">Grado</label>
+        <input type="text" id="gradoInput" placeholder="Ej. 2°" oninput="guardarDatosGrupo()" />
+      </div>
+      <div class="field">
+        <label for="grupoInput">Grupo</label>
+        <input type="text" id="grupoInput" placeholder="Ej. B" oninput="guardarDatosGrupo()" />
+      </div>
+      <div class="field">
+        <label for="materiaInput">Materia</label>
+        <input type="text" id="materiaInput" placeholder="Ej. Matemáticas" oninput="guardarDatosGrupo()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel de Pase de Lista Diario y Reporte Trimestral -->
+  <div class="panel">
+    <div class="controls-bar">
+      <div class="date-controls">
+        <div class="field">
+          <label for="fechaPase">Fecha del Pase de Lista</label>
+          <input type="date" id="fechaPase" onchange="renderizarLista()" />
+        </div>
+        <div class="field">
+          <label>Trimestre Activo</label>
+          <div class="trimester-tabs" id="trimestreTabs">
+            <button type="button" class="trim-tab active" data-trim="1" onclick="seleccionarTrimestre('1')">Trimestre 1</button>
+            <button type="button" class="trim-tab" data-trim="2" onclick="seleccionarTrimestre('2')">Trimestre 2</button>
+            <button type="button" class="trim-tab" data-trim="3" onclick="seleccionarTrimestre('3')">Trimestre 3</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <button type="button" class="btn-present-all" onclick="marcarTodosPresentes()">✓ Marcar todos con A</button>
+        <button type="button" class="btn-accent" onclick="imprimirReporteTrimestral()">🖨️ Reporte Trimestral PDF</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num-col">#</th>
+            <th>Nombre del Alumno(a)</th>
+            <th class="center" style="width: 170px;">Pase del Día</th>
+            <th class="center" style="width: 150px;">Faltas Trimestre</th>
+            <th class="center" style="width: 56px;"></th>
+          </tr>
+        </thead>
+        <tbody id="listaBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Sección oculta formateada exclusivamente para Imprimir / PDF Trimestral -->
+<div id="printSection">
+  <div class="print-header">
+    <div class="print-school" id="printEscuela">NOMBRE DE LA ESCUELA</div>
+    <div class="print-meta">
+      <span id="printGradoGrupo">Grado y Grupo: -</span>
+      <span id="printMateria">Materia: -</span>
+      <span id="printTrimestre">Reporte Trimestral de Faltas</span>
+    </div>
+  </div>
+  <table class="print-table">
+    <thead>
+      <tr>
+        <th style="width: 45px; text-align: center;">No.</th>
+        <th>Nombre del Alumno(a)</th>
+        <th style="width: 140px; text-align: center;">Total de Faltas (F)</th>
+      </tr>
+    </thead>
+    <tbody id="printTableBody"></tbody>
+  </table>
+  <div class="print-footer">
+    <div id="printFechaEmision">Fecha de emisión: -</div>
+    <div class="print-sig">Firma del Docente</div>
+  </div>
+</div>
+
+<!-- Modal: Agregar o Importar Lista desde Excel -->
+<div class="modal-backdrop" id="modalAlumnos">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>👥 Agregar o Importar Alumnos</h3>
+      <button type="button" class="btn-danger-soft" onclick="cerrarModal('modalAlumnos')">✕</button>
+    </div>
+    <p class="helper-text">
+      Puedes escribir los nombres uno por renglón, <strong>pegar una columna copiada directo desde Excel</strong> o cargar un archivo <code>.csv</code>:
+    </p>
+    <div style="margin-bottom: 12px;">
+      <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="leerArchivoCSV(event)" />
+    </div>
+    <textarea id="alumnosTextarea" rows="9" placeholder="Ejemplo:
+AGUILAR LOPEZ MARIA FERNANDA
+BAUTISTA PEREZ JUAN CARLOS
+CASTILLO GOMEZ SOFIA"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" onclick="cerrarModal('modalAlumnos')">Cancelar</button>
+      <button type="button" class="btn-primary" onclick="guardarAlumnosImportados()">Guardar en la Lista</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nuevo Grupo -->
+<div class="modal-backdrop" id="modalNuevoGrupo">
+  <div class="modal-card" style="max-width: 440px;">
+    <div class="modal-header">
+      <h3>➕ Crear Nuevo Grupo</h3>
+      <button type="button" class="btn-danger-soft" onclick="cerrarModal('modalNuevoGrupo')">✕</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="field">
+        <label>Grado</label>
+        <input type="text" id="nuevoGrado" placeholder="Ej. 3°" />
+      </div>
+      <div class="field">
+        <label>Grupo</label>
+        <input type="text" id="nuevoGrupo" placeholder="Ej. A" />
+      </div>
+      <div class="field">
+        <label>Materia</label>
+        <input type="text" id="nuevoMateria" placeholder="Ej. Ciencias" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" onclick="cerrarModal('modalNuevoGrupo')">Cancelar</button>
+      <button type="button" class="btn-primary" onclick="crearNuevoGrupo()">Crear Grupo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'asistencia_escolar_tablet_v1';
+
+  let appState = {
+    escuela: '',
+    grupoActivoId: null,
+    trimestreActivo: '1',
+    grupos: []
+  };
+
+  function mostrarToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function hoyISO() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function cargarEstado() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        appState = JSON.parse(raw);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+
+    if (!appState.grupos || appState.grupos.length === 0) {
+      const idInicial = 'grp_' + Date.now();
+      appState = {
+        escuela: '',
+        grupoActivoId: idInicial,
+        trimestreActivo: '1',
+        grupos: [
+          {
+            id: idInicial,
+            grado: '1°',
+            grupo: 'A',
+            materia: 'General',
+            alumnos: [],
+            asistencias: { '1': {}, '2': {}, '3': {} }
+          }
+        ]
+      };
+      guardarEstado();
+    }
+  }
+
+  function guardarEstado() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  }
+
+  function obtenerGrupoActivo() {
+    return appState.grupos.find(g => g.id === appState.grupoActivoId) || appState.grupos[0];
+  }
+
+  function actualizarSelectorGrupos() {
+    const sel = document.getElementById('grupoSelect');
+    sel.innerHTML = appState.grupos.map(g => {
+      const etiqueta = `${g.grado || ''} ${g.grupo || ''} - ${g.materia || 'Sin materia'}`.trim();
+      return `<option value="${g.id}" ${g.id === appState.grupoActivoId ? 'selected' : ''}>${etiqueta}</option>`;
+    }).join('');
+  }
+
+  function cargarCamposEncabezado() {
+    const grp = obtenerGrupoActivo();
+    document.getElementById('escuelaNombre').value = appState.escuela || '';
+    document.getElementById('gradoInput').value = grp.grado || '';
+    document.getElementById('grupoInput').value = grp.grupo || '';
+    document.getElementById('materiaInput').value = grp.materia || '';
+  }
+
+  function guardarDatosGrupo() {
+    const grp = obtenerGrupoActivo();
+    appState.escuela = document.getElementById('escuelaNombre').value;
+    grp.grado = document.getElementById('gradoInput').value;
+    grp.grupo = document.getElementById('grupoInput').value;
+    grp.materia = document.getElementById('materiaInput').value;
+    guardarEstado();
+    actualizarSelectorGrupos();
+  }
+
+  function cambiarGrupo() {
+    appState.grupoActivoId = document.getElementById('grupoSelect').value;
+    guardarEstado();
+    cargarCamposEncabezado();
+    renderizarLista();
+  }
+
+  function seleccionarTrimestre(numTrim) {
+    appState.trimestreActivo = numTrim;
+    guardarEstado();
+    document.querySelectorAll('.trim-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.trim === numTrim);
+    });
+    renderizarLista();
+  }
+
+  function contarFaltasTrimestre(grupo, alumnoId, trimestre) {
+    const regTrim = (grupo.asistencias && grupo.asistencias[trimestre]) || {};
+    let faltas = 0;
+    for (const fecha in regTrim) {
+      if (regTrim[fecha] && regTrim[fecha][alumnoId] === 'F') {
+        faltas++;
+      }
+    }
+    return faltas;
+  }
+
+  function marcarEstadoAlumno(alumnoId, estado) {
+    const grp = obtenerGrupoActivo();
+    const fecha = document.getElementById('fechaPase').value || hoyISO();
+    const trim = appState.trimestreActivo;
+
+    if (!grp.asistencias) grp.asistencias = { '1': {}, '2': {}, '3': {} };
+    if (!grp.asistencias[trim]) grp.asistencias[trim] = {};
+    if (!grp.asistencias[trim][fecha]) grp.asistencias[trim][fecha] = {};
+
+    // Si vuelve a tocar el mismo botón, permite desmarcar
+    if (grp.asistencias[trim][fecha][alumnoId] === estado) {
+      delete grp.asistencias[trim][fecha][alumnoId];
+    } else {
+      grp.asistencias[trim][fecha][alumnoId] = estado;
+    }
+
+    guardarEstado();
+    renderizarLista();
+  }
+
+  function marcarTodosPresentes() {
+    const grp = obtenerGrupoActivo();
+    if (!grp.alumnos || grp.alumnos.length === 0) {
+      mostrarToast('Primero agrega alumnos a la lista');
+      return;
+    }
+
+    const fecha = document.getElementById('fechaPase').value || hoyISO();
+    const trim = appState.trimestreActivo;
+
+    if (!grp.asistencias) grp.asistencias = { '1': {}, '2': {}, '3': {} };
+    if (!grp.asistencias[trim]) grp.asistencias[trim] = {};
+    if (!grp.asistencias[trim][fecha]) grp.asistencias[trim][fecha] = {};
+
+    grp.alumnos.forEach(al => {
+      grp.asistencias[trim][fecha][al.id] = 'A';
+    });
+
+    guardarEstado();
+    renderizarLista();
+    mostrarToast('Todos marcados con A (Asistió). Toca F en quien haya faltado.');
+  }
+
+  function eliminarAlumno(alumnoId) {
+    if (!confirm('¿Eliminar a este alumno de la lista del grupo?')) return;
+    const grp = obtenerGrupoActivo();
+    grp.alumnos = grp.alumnos.filter(a => a.id !== alumnoId);
+    guardarEstado();
+    renderizarLista();
+    mostrarToast('Alumno eliminado');
+  }
+
+  function renderizarLista() {
+    const tbody = document.getElementById('listaBody');
+    const grp = obtenerGrupoActivo();
+    const fecha = document.getElementById('fechaPase').value || hoyISO();
+    const trim = appState.trimestreActivo;
+
+    if (!grp.alumnos || grp.alumnos.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5">
+            <div class="empty-state">
+              <p>Aún no hay alumnos registrados en este grupo.</p>
+              <button type="button" class="btn-primary" onclick="abrirModalAlumnos()">👥 Agregar o Pegar Lista de Excel</button>
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    const diaData = (grp.asistencias && grp.asistencias[trim] && grp.asistencias[trim][fecha]) || {};
+
+    tbody.innerHTML = grp.alumnos.map((al, idx) => {
+      const estadoHoy = diaData[al.id] || '';
+      const totalFaltas = contarFaltasTrimestre(grp, al.id, trim);
+
+      return `
+        <tr>
+          <td class="num-col">${idx + 1}</td>
+          <td class="student-name">${al.nombre}</td>
+          <td class="center">
+            <div class="af-group">
+              <button type="button" class="btn-af a-btn ${estadoHoy === 'A' ? 'selected' : ''}" onclick="marcarEstadoAlumno('${al.id}', 'A')">A</button>
+              <button type="button" class="btn-af f-btn ${estadoHoy === 'F' ? 'selected' : ''}" onclick="marcarEstadoAlumno('${al.id}', 'F')">F</button>
+            </div>
+          </td>
+          <td class="center">
+            <span class="faltas-badge ${totalFaltas > 0 ? 'has-absences' : ''}">${totalFaltas}</span>
+          </td>
+          <td class="center">
+            <button type="button" class="row-del-btn" title="Eliminar alumno" onclick="eliminarAlumno('${al.id}')">✕</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  /* Modales */
+  function abrirModalAlumnos() {
+    document.getElementById('alumnosTextarea').value = '';
+    document.getElementById('csvFileInput').value = '';
+    document.getElementById('modalAlumnos').classList.add('open');
+  }
+
+  function abrirModalNuevoGrupo() {
+    document.getElementById('nuevoGrado').value = '';
+    document.getElementById('nuevoGrupo').value = '';
+    document.getElementById('nuevoMateria').value = '';
+    document.getElementById('modalNuevoGrupo').classList.add('open');
+  }
+
+  function cerrarModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function leerArchivoCSV(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const texto = e.target.result;
+      const lineas = texto.split(/\r?\n/).map(linea => {
+        // Toma la primera columna no vacía si viene separado por comas o punto y coma
+        const partes = linea.split(/[;,\t]/).map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean);
+        return partes.join(' ');
+      }).filter(Boolean);
+      document.getElementById('alumnosTextarea').value = lineas.join('\n');
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function guardarAlumnosImportados() {
+    const raw = document.getElementById('alumnosTextarea').value;
+    const nombres = raw
+      .split(/\r?\n/)
+      .map(n => n.replace(/\t+/g, ' ').trim())
+      .filter(n => n.length > 0);
+
+    if (nombres.length === 0) {
+      mostrarToast('Escribe o pega al menos un nombre');
+      return;
+    }
+
+    const grp = obtenerGrupoActivo();
+    nombres.forEach((nombre, i) => {
+      grp.alumnos.push({
+        id: 'al_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6),
+        nombre: nombre
+      });
+    });
+
+    guardarEstado();
+    cerrarModal('modalAlumnos');
+    renderizarLista();
+    mostrarToast(`${nombres.length} alumno(s) agregados a la lista`);
+  }
+
+  function crearNuevoGrupo() {
+    const grado = document.getElementById('nuevoGrado').value.trim() || '1°';
+    const grupo = document.getElementById('nuevoGrupo').value.trim() || 'A';
+    const materia = document.getElementById('nuevoMateria').value.trim() || 'Materia';
+
+    const nuevoId = 'grp_' + Date.now();
+    appState.grupos.push({
+      id: nuevoId,
+      grado,
+      grupo,
+      materia,
+      alumnos: [],
+      asistencias: { '1': {}, '2': {}, '3': {} }
+    });
+    appState.grupoActivoId = nuevoId;
+    guardarEstado();
+    actualizarSelectorGrupos();
+    cargarCamposEncabezado();
+    renderizarLista();
+    cerrarModal('modalNuevoGrupo');
+    mostrarToast(`Grupo ${grado} ${grupo} creado`);
+  }
+
+  function imprimirReporteTrimestral() {
+    const grp = obtenerGrupoActivo();
+    const trim = appState.trimestreActivo;
+
+    document.getElementById('printEscuela').textContent = (appState.escuela || 'ESCUELA').toUpperCase();
+    document.getElementById('printGradoGrupo').textContent = `Grado y Grupo: ${grp.grado || '-'} ${grp.grupo || '-'}`;
+    document.getElementById('printMateria').textContent = `Materia: ${grp.materia || '-'}`;
+    document.getElementById('printTrimestre').textContent = `Trimestre ${trim} — Conteo de Faltas`;
+    document.getElementById('printFechaEmision').textContent = `Fecha de emisión: ${hoyISO()}`;
+
+    const printBody = document.getElementById('printTableBody');
+    if (!grp.alumnos || grp.alumnos.length === 0) {
+      printBody.innerHTML = '<tr><td colspan="3" style="text-align:center;">Sin alumnos registrados</td></tr>';
+    } else {
+      printBody.innerHTML = grp.alumnos.map((al, i) => {
+        const faltas = contarFaltasTrimestre(grp, al.id, trim);
+        return `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td>${al.nombre}</td>
+            <td style="text-align:center; font-weight:700;">${faltas}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    setTimeout(() => window.print(), 150);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    cargarEstado();
+    document.getElementById('fechaPase').value = hoyISO();
+    actualizarSelectorGrupos();
+    cargarCamposEncabezado();
+    seleccionarTrimestre(appState.trimestreActivo || '1');
+  });
+</script>
+</body>
+</html>
