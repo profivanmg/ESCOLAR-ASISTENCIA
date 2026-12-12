@@ -16,10 +16,12 @@ jobs:
       - name: Preparar proyecto Capacitor
         run: |
           mkdir -p www assets
-          HTML_FILE=$(find . -maxdepth 3 -name "*.html" | head -n 1)
-          PNG_FILE=$(find . -maxdepth 3 -name "*.png" | head -n 1)
+          HTML_FILE=$(find . -maxdepth 3 -iname "*.html" | head -n 1)
+          IMG_FILE=$(find . -maxdepth 3 \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | head -n 1)
+          echo "HTML encontrado: $HTML_FILE"
+          echo "Imagen encontrada: $IMG_FILE"
           cp "$HTML_FILE" www/index.html
-          cp "$PNG_FILE" assets/icon.png
+          convert "$IMG_FILE" -resize 1024x1024! assets/icon.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "Asistencia Escolar" "com.escuela.asistencia" --web-dir=www
