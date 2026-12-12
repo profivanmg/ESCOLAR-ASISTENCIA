@@ -30,8 +30,9 @@ jobs:
       - name: Compilar APK
         run: |
           cd android
+          sed -i 's|mavenCentral()|maven { url "https://googleapis.com" }\n        mavenCentral()|g' build.gradle
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for i in 1 2 3; do ./gradlew assembleDebug && break || sleep 15; done
       - name: Subir APK listo
         uses: actions/upload-artifact@v4
         with:
