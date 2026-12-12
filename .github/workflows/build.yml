@@ -18,10 +18,9 @@ jobs:
           mkdir -p www assets
           HTML_FILE=$(find . -maxdepth 3 -iname "*.html" | head -n 1)
           IMG_FILE=$(find . -maxdepth 3 \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | head -n 1)
-          echo "HTML encontrado: $HTML_FILE"
-          echo "Imagen encontrada: $IMG_FILE"
           cp "$HTML_FILE" www/index.html
-          convert "$IMG_FILE" -resize 1024x1024! assets/icon.png
+          pip install pillow || python3 -m pip install pillow --break-system-packages
+          python3 -c "from PIL import Image; Image.open('$IMG_FILE').convert('RGBA').resize((1024, 1024)).save('assets/icon.png')"
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "Asistencia Escolar" "com.escuela.asistencia" --web-dir=www
