@@ -9,11 +9,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
       - name: Preparar proyecto Capacitor
         run: |
           mkdir -p www assets
-          if [ -f "index.html" ]; then cp index.html www/; else cp AppAsistencia/index.html www/; fi
-          if [ -f "icon.png" ]; then cp icon.png assets/icon.png; else cp AppAsistencia/icon.png assets/icon.png; fi
+          HTML_FILE=$(find . -maxdepth 3 -name "*.html" | head -n 1)
+          PNG_FILE=$(find . -maxdepth 3 -name "*.png" | head -n 1)
+          cp "$HTML_FILE" www/index.html
+          cp "$PNG_FILE" assets/icon.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "Asistencia Escolar" "com.escuela.asistencia" --web-dir=www
