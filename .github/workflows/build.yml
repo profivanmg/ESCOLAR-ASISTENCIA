@@ -1,0 +1,32 @@
+name: Generar APK
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Preparar proyecto Capacitor
+        run: |
+          mkdir -p www assets
+          if [ -f "index.html" ]; then cp index.html www/; else cp AppAsistencia/index.html www/; fi
+          if [ -f "icon.png" ]; then cp icon.png assets/icon.png; else cp AppAsistencia/icon.png assets/icon.png; fi
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          npx cap init "Asistencia Escolar" "com.escuela.asistencia" --web-dir=www
+          npx cap add android
+          npx capacitor-assets generate --android
+          npx cap sync android
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Subir APK listo
+        uses: actions/upload-artifact@v4
+        with:
+          name: Asistencia-Escolar-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
