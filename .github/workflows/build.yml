@@ -19,7 +19,7 @@ jobs:
           python3 -c '
           import glob, shutil
           htmls = [f for f in glob.glob("**/*.html", recursive=True) if not f.startswith(("www/", "android/"))]
-          chosen = next((f for f in htmls if "schoolTabs" in open(f, errors="ignore").read()), htmls[-1])
+          chosen = next((f for f in htmls if "exportNativePDF" in open(f, errors="ignore").read()), htmls[-1])
           print("HTML seleccionado:", chosen)
           shutil.copy(chosen, "www/index.html")
           '
@@ -27,7 +27,7 @@ jobs:
           pip install pillow || python3 -m pip install pillow --break-system-packages
           python3 -c "from PIL import Image; Image.open('$IMG_FILE').convert('RGBA').resize((1024, 1024)).save('assets/icon.png')"
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @capacitor/filesystem @capacitor/share
           npx cap init "Asistencia Escolar" "com.escuela.asistencia" --web-dir=www
           npx cap add android
           npx capacitor-assets generate --android
