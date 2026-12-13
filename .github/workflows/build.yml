@@ -6,8 +6,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -18,10 +16,14 @@ jobs:
       - name: Preparar proyecto Capacitor
         run: |
           mkdir -p www assets
-          HTML_FILE=$(find . -maxdepth 3 -iname "*.html" -not -path "./www/*" -not -path "./android/*" -exec git log -1 --format="%ct %p" -- {} + | sort -nr | head -n 1 | cut -d' ' -f2-)
+          python3 -c '
+          import glob, shutil
+          htmls = [f for f in glob.glob("**/*.html", recursive=True) if not f.startswith(("www/", "android/"))]
+          chosen = next((f for f in htmls if "schoolTabs" in open(f, errors="ignore").read()), htmls[-1])
+          print("HTML seleccionado:", chosen)
+          shutil.copy(chosen, "www/index.html")
+          '
           IMG_FILE=$(find . -maxdepth 3 \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -not -path "./assets/*" -not -path "./android/*" | head -n 1)
-          echo "Compilando HTML mas reciente: $HTML_FILE"
-          cp "$HTML_FILE" www/index.html
           pip install pillow || python3 -m pip install pillow --break-system-packages
           python3 -c "from PIL import Image; Image.open('$IMG_FILE').convert('RGBA').resize((1024, 1024)).save('assets/icon.png')"
           npm init -y
@@ -33,7 +35,7 @@ jobs:
       - name: Compilar APK
         run: |
           cd android
-          sed -i 's|mavenCentral()|maven { url "https://googleapis.com" }\n        mavenCentral()|g' build.gradle
+          sed -i 's|mavenCentral()|maven { url "https://apache.org" }\n        mavenCentral()|g' build.gradle
           chmod +x gradlew
           for i in 1 2 3; do ./gradlew assembleDebug && break || sleep 15; done
       - name: Subir APK listo
