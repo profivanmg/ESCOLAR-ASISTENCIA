@@ -15,9 +15,7 @@
     --muted: #64748b;
     --border: #cbd5e1;
     --green: #16a34a;
-    --green-bg: #dcfce7;
     --red: #dc2626;
-    --red-bg: #fee2e2;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -156,11 +154,12 @@
   .btn-primary:hover { background: var(--primary-dark); }
   .btn-green { background: var(--green); color: #fff; }
   .btn-green:hover { background: #15803d; }
+  .btn-blue { background: #2563eb; color: #fff; }
   .btn-outline { background: #f8fafc; color: var(--text); border: 1.5px solid var(--border); }
   .btn-outline:hover { background: #e2e8f0; }
   .btn-danger { background: #fee2e2; color: var(--red); border: 1px solid #fecaca; }
   .btn-danger:hover { background: #fecaca; }
-  .btn-sm { padding: 7px 11px; font-size: 0.88rem; border-radius: 8px; }
+  .btn-sm { padding: 8px 12px; font-size: 0.9rem; border-radius: 8px; }
 
   .school-grid {
     display: grid;
@@ -356,12 +355,12 @@
   .modal textarea { width: 100%; height: 180px; margin: 10px 0; resize: vertical; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
 
-  /* Vista Previa de Reporte en pantalla (100% compatible con Android APK) */
+  /* Vista Previa de Reporte en pantalla */
   .report-modal {
     background: #fff;
     width: 100%;
     max-width: 820px;
-    max-height: 90vh;
+    max-height: 92vh;
     border-radius: 16px;
     display: flex;
     flex-direction: column;
@@ -464,7 +463,7 @@
 </head>
 <body>
 
-<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWVHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmNGM4MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0ic2tld1goLTEyKSB0cmFuc2xhdGUoNDUsIDEwKSI+CiAgICA8IS0tIEdyYW4gSSBlc3RpbGl6YWRhIGNvbiB0cmF6byBkaW7DoW1pY28gLS0+CiAgICA8cGF0aCBkPSJNIDMwIDU1IEwgMjM1IDI1IEwgMjI1IDUyIEwgMTU1IDYyIEwgMTI4IDIxNSBDIDE4NSAyMTAgMjY1IDE4OCAzMzUgMTYyIEMgMjU1IDIxNSAxNTUgMjUyIDcyIDI1MiBDIDQyIDI1MiAzOCAyMzIgNDUgMjA4IEwgODUgNzIgTCAyMiA4MCBaIiBmaWxsPSJ1cmwoI2JsdWVHcmFkKSIvPgogICAgPCEtLSBUZXh0byBWQU4gLS0+CiAgICA8dGV4dCB4PSIxOTUiIHk9IjEyOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBJbXBhY3QsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iNjgiIGZpbGw9IiMwZjRjODEiIGxldHRlci1zcGFjaW5nPSIyIj5WQU48L3RleHQ+CiAgICA8IS0tIFRleHRvIE1FTkRFWiAtLT4KICAgIDx0ZXh0IHg9IjE5MCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI0MCIgZmlsbD0iIzQ3NTU2OSIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuMiIgbGV0dGVyLXNwYWNpbmc9IjMiPk1FTkRFWjwvdGV4dD4KICAgIDwhLS0gTMOtbmVhcyBpbmZlcmlvcmVzIGRpbsOhbWljYXMgLS0+CiAgICA8cGF0aCBkPSJNIDE4NSAxODYgTCA0NDUgMTgyIEwgNDM1IDE5MCBMIDE4MyAxOTMgWiIgZmlsbD0iIzBmNGM4MSIvPgogICAgPHBhdGggZD0iTSAxODIgMTk4IEwgNDE1IDE5NSBMIDQwNSAyMDIgTCAxODAgMjA0IFoiIGZpbGw9IiM2NDc0OGIiLz4KICA8L2c+Cjwvc3ZnPg==" class="app-watermark" alt="">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWVHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmNGM4MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0ic2tld1goLTEyKSB0cmFuc2xhdGUoNDUsIDEwKSI+CiAgICA8cGF0aCBkPSJNIDMwIDU1IEwgMjM1IDI1IEwgMjI1IDUyIEwgMTU1IDYyIEwgMTI4IDIxNSBDIDE4NSAyMTAgMjY1IDE4OCAzMzUgMTYyIEMgMjU1IDIxNSAxNTUgMjUyIDcyIDI1MiBDIDQyIDI1MiAzOCAyMzIgNDUgMjA4IEwgODUgNzIgTCAyMiA4MCBaIiBmaWxsPSJ1cmwoI2JsdWVHcmFkKSIvPgogICAgPHRleHQgeD0iMTk1IiB5PSIxMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgSW1wYWN0LCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjY4IiBmaWxsPSIjMGY0YzgxIiBsZXR0ZXItc3BhY2luZz0iMiI+VkFOPC90ZXh0PgogICAgPHRleHQgeD0iMTkwIiB5PSIxNzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNDc1NTY5IiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iMS4yIiBsZXR0ZXItc3BhY2luZz0iMyI+TUVOREVaPC90ZXh0PgogICAgPHBhdGggZD0iTSAxODUgMTg2IEwgNDQ1IDE4MiBMIDQzNSAxOTAgTCAxODMgMTkzIFoiIGZpbGw9IiMwZjRjODEiLz4KICAgIDxwYXRoIGQ9Ik0gMTgyIDE5OCBMIDQxNSAxOTUgTCA0MDUgMjAyIEwgMTgwIDIwNCBaIiBmaWxsPSIjNjQ3NDhiIi8+CiAgPC9nPgo8L3N2Zz4=" class="app-watermark" alt="">
 
 <div class="container">
   <!-- Selector / Apartados de Escuelas -->
@@ -551,7 +550,7 @@
   <div class="footer-actions">
     <div class="stats-text" id="summaryStats">0 alumnos registrados</div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <button class="btn btn-primary" onclick="openTrimesterReport()">📄 Ver / Descargar Reporte PDF</button>
+      <button class="btn btn-primary" onclick="openTrimesterReport()">📄 Ver / Compartir Reporte PDF</button>
     </div>
   </div>
 </div>
@@ -572,14 +571,14 @@
   </div>
 </div>
 
-<!-- Modal Vista Previa + Descarga directa PDF / CSV -->
+<!-- Modal Vista Previa + Compartir/Guardar PDF nativo Android -->
 <div class="modal-backdrop" id="reportModal">
   <div class="report-modal">
     <div class="report-modal-bar">
       <strong style="font-size:1.05rem;">📄 Vista Previa del Reporte Trimestral</strong>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-green btn-sm" onclick="downloadNativePDF()">⬇️ Descargar PDF</button>
-        <button class="btn btn-outline btn-sm" onclick="downloadCSVReport()">📊 Descargar Excel (CSV)</button>
+        <button class="btn btn-green btn-sm" onclick="exportNativePDF()">📤 Guardar / Compartir PDF</button>
+        <button class="btn btn-blue btn-sm" onclick="exportNativeCSV()">📊 Guardar Excel (CSV)</button>
         <button class="btn btn-outline btn-sm" onclick="closeReportModal()">Cerrar</button>
       </div>
     </div>
@@ -590,7 +589,7 @@
 <div class="toast" id="toast">Guardado</div>
 
 <script>
-  const WATERMARK_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWVHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmNGM4MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0ic2tld1goLTEyKSB0cmFuc2xhdGUoNDUsIDEwKSI+CiAgICA8IS0tIEdyYW4gSSBlc3RpbGl6YWRhIGNvbiB0cmF6byBkaW7DoW1pY28gLS0+CiAgICA8cGF0aCBkPSJNIDMwIDU1IEwgMjM1IDI1IEwgMjI1IDUyIEwgMTU1IDYyIEwgMTI4IDIxNSBDIDE4NSAyMTAgMjY1IDE4OCAzMzUgMTYyIEMgMjU1IDIxNSAxNTUgMjUyIDcyIDI1MiBDIDQyIDI1MiAzOCAyMzIgNDUgMjA4IEwgODUgNzIgTCAyMiA4MCBaIiBmaWxsPSJ1cmwoI2JsdWVHcmFkKSIvPgogICAgPCEtLSBUZXh0byBWQU4gLS0+CiAgICA8dGV4dCB4PSIxOTUiIHk9IjEyOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBJbXBhY3QsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iNjgiIGZpbGw9IiMwZjRjODEiIGxldHRlci1zcGFjaW5nPSIyIj5WQU48L3RleHQ+CiAgICA8IS0tIFRleHRvIE1FTkRFWiAtLT4KICAgIDx0ZXh0IHg9IjE5MCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI0MCIgZmlsbD0iIzQ3NTU2OSIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuMiIgbGV0dGVyLXNwYWNpbmc9IjMiPk1FTkRFWjwvdGV4dD4KICAgIDwhLS0gTMOtbmVhcyBpbmZlcmlvcmVzIGRpbsOhbWljYXMgLS0+CiAgICA8cGF0aCBkPSJNIDE4NSAxODYgTCA0NDUgMTgyIEwgNDM1IDE5MCBMIDE4MyAxOTMgWiIgZmlsbD0iIzBmNGM4MSIvPgogICAgPHBhdGggZD0iTSAxODIgMTk4IEwgNDE1IDE5NSBMIDQwNSAyMDIgTCAxODAgMjA0IFoiIGZpbGw9IiM2NDc0OGIiLz4KICA8L2c+Cjwvc3ZnPg==";
+  const WATERMARK_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWVHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmNGM4MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0ic2tld1goLTEyKSB0cmFuc2xhdGUoNDUsIDEwKSI+CiAgICA8cGF0aCBkPSJNIDMwIDU1IEwgMjM1IDI1IEwgMjI1IDUyIEwgMTU1IDYyIEwgMTI4IDIxNSBDIDE4NSAyMTAgMjY1IDE4OCAzMzUgMTYyIEMgMjU1IDIxNSAxNTUgMjUyIDcyIDI1MiBDIDQyIDI1MiAzOCAyMzIgNDUgMjA4IEwgODUgNzIgTCAyMiA4MCBaIiBmaWxsPSJ1cmwoI2JsdWVHcmFkKSIvPgogICAgPHRleHQgeD0iMTk1IiB5PSIxMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgSW1wYWN0LCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjY4IiBmaWxsPSIjMGY0YzgxIiBsZXR0ZXItc3BhY2luZz0iMiI+VkFOPC90ZXh0PgogICAgPHRleHQgeD0iMTkwIiB5PSIxNzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNDc1NTY5IiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iMS4yIiBsZXR0ZXItc3BhY2luZz0iMyI+TUVOREVaPC90ZXh0PgogICAgPHBhdGggZD0iTSAxODUgMTg2IEwgNDQ1IDE4MiBMIDQzNSAxOTAgTCAxODMgMTkzIFoiIGZpbGw9IiMwZjRjODEiLz4KICAgIDxwYXRoIGQ9Ik0gMTgyIDE5OCBMIDQxNSAxOTUgTCA0MDUgMjAyIEwgMTgwIDIwNCBaIiBmaWxsPSIjNjQ3NDhiIi8+CiAgPC9nPgo8L3N2Zz4=";
   const STORAGE_KEY = 'asistencia_escolar_multi_s10_v1';
   const LEGACY_STORAGE_KEY = 'asistencia_escolar_s10_v2';
 
@@ -673,7 +672,7 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2400);
+    setTimeout(() => t.classList.remove('show'), 2800);
   }
 
   function getActiveSchool() {
@@ -1084,24 +1083,57 @@
     document.getElementById('reportModal').classList.remove('open');
   }
 
-  function triggerFileDownload(blob, fileName) {
-    // Compatibilidad tanto para navegador como para Android WebView / Capacitor
-    const reader = new FileReader();
-    reader.onloadend = function() {
-      const a = document.createElement('a');
-      a.href = reader.result;
-      a.download = fileName;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast('Archivo guardado en Descargas: ' + fileName);
-    };
-    reader.readAsDataURL(blob);
+  // Exportación 100% compatible con Android WebView / Capacitor (Web Share API + Capacitor Filesystem + Blob fallback)
+  async function saveOrShareFile(blob, fileName, mimeType) {
+    const file = new File([blob], fileName, { type: mimeType });
+
+    // 1. Intentar hoja nativa de Compartir / Guardar de Android (funciona en WebView de Android 10+)
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: fileName
+        });
+        showToast('Archivo listo');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    // 2. Si está disponible el puente de Capacitor Filesystem, guardar directo en Documentos/Descargas
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+        const reader = new FileReader();
+        reader.onloadend = async () => {
+          const base64Data = reader.result.split(',')[1];
+          await window.Capacitor.Plugins.Filesystem.writeFile({
+            path: 'Download/' + fileName,
+            data: base64Data,
+            directory: 'EXTERNAL_STORAGE',
+            recursive: true
+          });
+          alert('Archivo guardado en Descargas:\n' + fileName);
+        };
+        reader.readAsDataURL(blob);
+        return;
+      }
+    } catch (e) { console.error(e); }
+
+    // 3. Fallback estándar para navegador
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast('Descargando: ' + fileName);
   }
 
-  function downloadCSVReport() {
-    const sc = getActiveSchool();
+  function exportNativeCSV() {
     const g = getActiveGroup();
     const trim = state.activeTrimester;
     let csv = '\uFEFFNo.,Nombre del Alumno,Total de Faltas (Trimestre ' + trim + ')\n';
@@ -1111,10 +1143,10 @@
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const fileName = `Asistencia_${(g.grade || '') + (g.groupName || '')}_Trim${trim}_${getTodayISO()}.csv`.replace(/\s+/g, '_');
-    triggerFileDownload(blob, fileName);
+    saveOrShareFile(blob, fileName, 'text/csv');
   }
 
-  function downloadNativePDF() {
+  function exportNativePDF() {
     const sc = getActiveSchool();
     const g = getActiveGroup();
     const trim = state.activeTrimester;
@@ -1126,13 +1158,9 @@
       const s = String(str || '');
       for (let i = 0; i < s.length; i++) {
         const c = s.charCodeAt(i);
-        if (c === 0x5c || c === 0x28 || c === 0x29) {
-          out += '\\' + s[i];
-        } else if (c >= 32 && c <= 255) {
-          out += String.fromCharCode(c);
-        } else {
-          out += '?';
-        }
+        if (c === 0x5c || c === 0x28 || c === 0x29) out += '\\' + s[i];
+        else if (c >= 32 && c <= 255) out += String.fromCharCode(c);
+        else out += '?';
       }
       return out;
     };
@@ -1219,7 +1247,7 @@
     const blob = new Blob([bytes], { type: 'application/pdf' });
     const fileName = `Asistencia_${(g.grade || '') + (g.groupName || '')}_Trim${trim}_${getTodayISO()}.pdf`.replace(/\s+/g, '_');
 
-    triggerFileDownload(blob, fileName);
+    saveOrShareFile(blob, fileName, 'application/pdf');
   }
 
   function escapeHtml(str) {
