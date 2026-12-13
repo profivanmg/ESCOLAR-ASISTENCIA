@@ -35,11 +35,12 @@ jobs:
       - name: Compilar APK
         run: |
           cd android
-          sed -i 's|mavenCentral()|maven { url "https://apache.org" }\n        mavenCentral()|g' build.gradle
+          sed -i 's|mavenCentral()|maven { url "https://googleapis.com" }\n        maven { url "https://maven.org" }\n        mavenCentral()|g' build.gradle
           chmod +x gradlew
-          for i in 1 2 3; do ./gradlew assembleDebug && break || sleep 15; done
+          ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Subir APK listo
         uses: actions/upload-artifact@v4
         with:
           name: Asistencia-Escolar-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
